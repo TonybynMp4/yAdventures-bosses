@@ -1,7 +1,9 @@
 name: build
 
 on:
+  # Other branches build through their pull request, so a PR doesn't run everything twice
   push:
+    branches: [main]
   pull_request:
   workflow_dispatch:
   workflow_call: # release.yml runs these jobs before publishing
@@ -13,7 +15,8 @@ on:
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
+  # A new commit on a PR replaces its running build; the default branch and releases always finish
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 permissions:
   contents: read
@@ -21,6 +24,7 @@ permissions:
 jobs:
   typecheck:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v7
       - uses: oven-sh/setup-bun@v2
@@ -31,6 +35,7 @@ jobs:
 
   build:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v7
       - uses: oven-sh/setup-bun@v2
@@ -45,15 +50,18 @@ jobs:
         with:
           name: yAdventures-bosses-datapack
           path: .sandstone/output/datapack
+          if-no-files-found: error
       - uses: actions/upload-artifact@v7
         with:
           name: yAdventures-bosses-resourcepack
           path: .sandstone/output/resourcepack
+          if-no-files-found: error
 
   # Boots a 26.3 server with the datapack, summons every boss and fails on any load or runtime error
   load-test:
     needs: build
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v7
       - uses: actions/download-artifact@v8
@@ -67,7 +75,7 @@ jobs:
       - uses: actions/cache@v6
         with:
           path: /tmp/yab-ci/server.jar
-          key: server-jar-33680f5f2ac32864d6d7cf5e56a705fdb3e05f4c
+          key: server-jar-${{ hashFiles('scripts/lib/server-jar.sh') }}
       - run: scripts/load-test.sh /tmp/yab-ci
         env:
           PACK: ${{ github.workspace }}/datapack
