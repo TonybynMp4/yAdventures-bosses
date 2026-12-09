@@ -4,7 +4,7 @@
 > which isn't the author's to redistribute. Please don't reupload, repackage or redistribute these
 > files.
 
-Datapack + resource pack for **Minecraft Java 26.3** adding three bosses (Iceologer, Illusioner,
+Datapack + resource pack for **Minecraft Java 26.4** adding three bosses (Iceologer, Illusioner,
 Wildfire), their lairs, trial spawners, vaults and loot.
 
 **Install:** put `yAdventures-bosses-datapack-*.zip` in `<world>/datapacks/` and
