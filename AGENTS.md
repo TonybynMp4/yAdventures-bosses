@@ -6,6 +6,11 @@ built with Sandstone: sources in `src/`, hand-maintained files in `resources/`, 
 
 Personal use only: it contains content ported from Friends & Foes, so don't publish it.
 
+- Commits: [Conventional Commits](https://www.conventionalcommits.org) (`feat:`, `fix:`, `test:`,
+  `ci:`, `docs:`, `chore:`...), checked by commitlint (`commitlint.config.ts`). `bun install` points
+  git at `.githooks/`, whose `commit-msg` hook runs it and whose `pre-commit` hook refuses unsigned
+  commits; `commitlint.yml` checks pushes to main, PR commits and PR titles (squash merges use the title).
+
 ## Sources of information
 
 Use these as the references for Minecraft and datapack/resource pack work, and check them
