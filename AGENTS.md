@@ -10,7 +10,8 @@ Personal use only: it contains content ported from Friends & Foes, so don't publ
   `ci:`, `docs:`, `chore:`...), checked by commitlint (`commitlint.config.ts`). `bun install` sets up
   [prek](https://prek.j178.dev) hooks (`.pre-commit-config.yaml`): commitlint on each message, file
   checks (actionlint, shellcheck, JSON/YAML, whitespace) on commit and in `prek.yml` in CI, and a
-  signature check on push; `commitlint.yml` checks pushes to main, PR commits and PR titles (squash merges use the title).
+  signature check on push (`check-signed-commit` runs `git verify-commit`, so SSH signing also needs
+  `gpg.ssh.allowedSignersFile`); `commitlint.yml` checks pushes to main, PR commits and PR titles (squash merges use the title).
 
 ## Sources of information
 
