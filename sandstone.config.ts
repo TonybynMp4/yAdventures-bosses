@@ -12,11 +12,11 @@ export default {
   packs: {
     datapack: {
       description: `yAdventures bosses ${version}: Iceologer, Illusioner & Wildfire`,
-      packFormat: 121,
+      packFormat: 129,
     },
     resourcepack: {
       description: `yAdventures bosses ${version}: Iceologer, Illusioner & Wildfire assets`,
-      packFormat: 97,
+      packFormat: 104,
     },
   },
   onConflict: {

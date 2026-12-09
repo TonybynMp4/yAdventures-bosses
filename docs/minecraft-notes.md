@@ -1,11 +1,11 @@
 # Minecraft 26.x notes
 
-Things learned while building this pack, checked against the 26.3 code, minecraft.wiki or
+Things learned while building this pack, checked against the 26.4 code, minecraft.wiki or
 datapack.wiki.
 
 ## Formats
 
-- Pack formats: data **121.0**, resource **97.1** (`min_format` / `max_format` arrays).
+- Pack formats: data **129.0**, resource **104.0** (`min_format` / `max_format` arrays).
 - Loot tables / predicates: conditions and functions use `"type"` (not `condition` / `function`);
   loot entries use `"modifier"` (list) and a single `"condition"` (use `minecraft:all_of`).
 - Number providers need an explicit type: `{"type":"minecraft:uniform","min":1,"max":3}`.
@@ -76,8 +76,9 @@ datapack.wiki.
 - Wandering traders: `wander_target` (int array `[I;x,y,z]`) makes the WanderToPositionGoal walk
   there (speed ×0.35, in legs of up to 10 blocks). `DespawnDelay:0` means it never despawns.
   Base speed is 0.7.
-- Players can't be `data modify`'d (e.g. `TicksFrozen`): imitate the effect with effects, damage
-  and scores.
+- Players can't be `data modify`'d (e.g. `TicksFrozen`): use an effect instead (26.4's
+  `minecraft:freezing` freezes like powder snow and respects leather armor), or imitate it with
+  effects, damage and scores.
 - `damage <target> <amount> <type> by <direct entity> from <cause>` credits the cause (hurt-by
   retaliation, kill credit); the direct entity can be anything, e.g. an `item_display`.
 - Test servers: dedicated servers pause when empty (`pause-when-empty-seconds`), and entities in

@@ -39,7 +39,7 @@ for (const [m, [structures, , name]] of Object.entries(MAPS)) {
   KEY_LANG[`item.yadventures-bosses.${m}_map`] = name
 }
 
-// Datapacks can't inject into vanilla loot tables: these are the vanilla 26.3 tables plus one pool each
+// Datapacks can't inject into vanilla loot tables: these are the vanilla 26.4 tables plus one pool each
 const MAP_CHESTS: Record<string, [string, number]> = { // vanilla table: [map, chance]
   'chests/bastion_treasure': ['citadel', 0.5],
   'chests/bastion_other': ['citadel', 0.1],

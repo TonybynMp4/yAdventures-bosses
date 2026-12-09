@@ -165,10 +165,9 @@ sends to clients right away, a tick before `iceologer/tick` can disguise it. So 
   icy leather helmet (drop chance 0) so they don't burn in daylight. Vanilla stray loot.
 - Particle colours: strays (0.7, 0.85, 0.95).
 - Slowness: a burst of snowflakes and snowball particles with powder-snow and freeze-hurt sounds on the target.
-  Mobs get `TicksFrozen` 400 (powder snow freezing). Players get Slowness III for 7 s; they can't be
-  data-modified, so `yadventures-bosses:iceologer/freeze_player` imitates the freezing: unless they wear
-  `#minecraft:freeze_immune_wearables`, `yadventures-bosses.frozen` is set to 130 ticks (how long 400 frozen
-  ticks stay "fully frozen" while thawing), with snowflakes and 1 `freeze` damage every 40 ticks.
+  Mobs get `TicksFrozen` 400 (powder snow freezing). Players get Slowness III for 7 s and the Freezing
+  effect for 13 s (they can't be data-modified): fully frozen after 140 ticks, then 1.5 `freeze` damage every
+  40 ticks. Leather armor cancels the freezing but not the slowness.
 
 **Ice chunk** (`item_display` tagged `yadventures-bosses.ice_chunk`, model `yadventures-bosses:ice_chunk`):
 - Spawns above the target at its height squared, capped at 6 (players 3.24, villagers 3.8,
@@ -352,7 +351,6 @@ which collided with the heart pack's `yadventures:load`, so the boss pack never 
 | `yadventures-bosses.uid`, `yadventures-bosses.target` | Iceologer / ice chunk targets (`#next yadventures-bosses.uid` = counter) |
 | `yadventures-bosses.hurt`, `yadventures-bosses.flags`, `yadventures-bosses.cast`, `yadventures-bosses.chunk_cd`, `yadventures-bosses.slow_cd`, `yadventures-bosses.stray_cd` | Iceologer: last HurtTime, model flags, cast tick, spell cooldowns (seconds) |
 | `yadventures-bosses.age`, `yadventures-bosses.offset`, `yadventures-bosses.velocity` | ice chunk |
-| `yadventures-bosses.frozen` | players' imitation freezing (ticks left) |
 
 Storage `yadventures-bosses:data`: `shield_rotation`, and scratch space for macros (`ring`, `aim`, `blaze`,
 `brew`, `spin`, `shields`).

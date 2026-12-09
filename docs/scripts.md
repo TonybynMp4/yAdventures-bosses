@@ -18,8 +18,8 @@ on the next build. If the output looks incomplete after deleting it, delete `.sa
 |---|---|
 | `src/` | The generator: items/loot/recipes/predicates/tags/advancement, all functions, the load/tick function tags, and the resource pack's item definitions, generated models (items, Wildfire, ice chunk), equipment asset, atlas, lang and `sounds.json`. One module per area (`core`, `illusioner`, `iceologer`, `totems`, `wildfire`, `spawners`, `maps`, `resourcepack`); `index.ts` imports them all. Functions are written as raw command text (`fn()` in `lib.ts`). |
 | `resources/{datapack,resourcepack}/` | Hand-maintained files, copied into the output as is (see below). |
-| `vendor/` | Vanilla 26.3 files that generated resources build on (see below). |
-| `scripts/load-test.sh` | Boots a 26.3 server (downloaded, SHA-1 checked) on a fresh seed-12345 world with the built datapack, summons all six bosses (normal + ominous), lets them tick for 10 s, checks 2 of each are alive, runs `/reload`, and fails on any error, warning or command error in the log. Needs Java 25: `scripts/load-test.sh [workdir]` (default `/tmp/yab-ci`; `PACK=<dir>` to test another build). |
+| `vendor/` | Vanilla 26.4 files that generated resources build on (see below). |
+| `scripts/load-test.sh` | Boots a 26.4 server (downloaded, SHA-1 checked) on a fresh seed-12345 world with the built datapack, summons all six bosses (normal + ominous), lets them tick for 10 s, checks 2 of each are alive, runs `/reload`, and fails on any error, warning or command error in the log. Needs Java 25: `scripts/load-test.sh [workdir]` (default `/tmp/yab-ci`; `PACK=<dir>` to test another build). |
 | `.github/workflows/build.yml` | CI on every push/PR, three jobs: `typecheck` (`bun run typecheck`), `build` (uploads the datapack and resource pack as artifacts, each a ready-to-use zip), `load-test` (runs `load-test.sh` on the built datapack and uploads the server log). |
 | `.github/workflows/release.yml` | Run by hand with a version bump (patch/minor/major from the latest version tag; the run summary shows current → new), or on a pushed version tag (`1.2.0`, `v1.2.0` also accepted): typecheck, build, `load-test.sh`, then a GitHub release with `yAdventures-bosses-{datapack,resourcepack}-<tag>.zip`. The notes come from `.github/release-notes.md` (personal-use warning, install steps), then which packs changed, then the commits since the previous version tag (all of them for the first release) and a compare link. Each pack is compared with the previous release's zip (ignoring the version in `pack.mcmeta`'s description); an unchanged one is republished as that same zip, named after the version it last changed in, and the notes say which version it's unchanged since. The build gets the tag as `PACK_VERSION`, shown in both pack descriptions in game; local builds use `git describe --tags --always --dirty`. |
 | `.github/dependabot.yml` | Weekly grouped updates for the Bun packages and GitHub Actions. |
@@ -40,7 +40,7 @@ Everything in `resources/` is edited directly:
   and loot was converted to 26.x syntax (see [minecraft-notes.md](minecraft-notes.md)).
   Later hand edits: `illusioner_shack/entity/illusioner.nbt` holds a `spawn_illusioner` marker,
   the Iceologer marker has Rotation `[0,0]`, and every structure has empty `spawn_overrides`.
-- **Vendored vanilla files** (`vendor/`): besides the netherite helmet assets, the 26.3 loot tables
+- **Vendored vanilla files** (`vendor/`): besides the netherite helmet assets, the 26.4 loot tables
   `chests/bastion_treasure`, `bastion_other` and `woodland_mansion`.
   `src/maps.ts` writes them to `data/minecraft/loot_table/` with an explorer map pool added. Re-vendor
   them when updating Minecraft, since they replace the vanilla tables. Another pack that overrides
@@ -72,8 +72,8 @@ Tips:
 - Anything needing a player (totems, crown, piglins, visuals) can't be tested headless.
   Mannequins can stand in for equipment/predicate checks.
 - Server jar (needs Java 25):
-  `https://piston-data.mojang.com/v1/objects/33680f5f2ac32864d6d7cf5e56a705fdb3e05f4c/server.jar`,
-  client jar: `https://piston-data.mojang.com/v1/objects/e877b6a07acd633fb3bb475002175cec036e7b87/client.jar`.
+  `https://piston-data.mojang.com/v1/objects/61082a6d523bb729ae1e775a0c3c74bdee576c27/server.jar`,
+  client jar: `https://piston-data.mojang.com/v1/objects/4c2bf9e253762186ec9d85a4583ace96caa2a82e/client.jar`.
 - Decompiling: 26.x jars are unobfuscated. Extract classes and run CFR
   (`java -jar cfr.jar path/To.class`) to read the exact game logic.
 

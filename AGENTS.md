@@ -1,6 +1,6 @@
 # yAdventures-bosses
 
-Datapack + resource pack for Minecraft Java 26.3 (data pack format 121, resource pack format 97),
+Datapack + resource pack for Minecraft Java 26.4 (data pack format 129, resource pack format 104),
 built with Sandstone: sources in `src/`, hand-maintained files in `resources/`, vanilla files in
 `vendor/`. `bun run build` writes both packs to `.sandstone/output/`.
 
@@ -33,4 +33,4 @@ before relying on memory — data-driven mechanics change a lot between versions
   [Recipe](https://minecraft.wiki/w/Recipe_(Java_Edition)), entity and item pages).
 
 When the two disagree or are vague, prefer minecraft.wiki for exact formats, and confirm
-against the game itself (a test server, or the decompiled 26.3 jar) when it matters.
+against the game itself (a test server, or the decompiled 26.4 jar) when it matters.

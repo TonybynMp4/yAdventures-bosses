@@ -1,7 +1,7 @@
 # yAdventures-bosses docs
 
-Personal-use datapack + resource pack for Minecraft Java **26.3** (data pack format 121.0,
-resource pack format 97.1) with three bosses (Iceologer, Illusioner, Wildfire), their structures and items, all in the
+Personal-use datapack + resource pack for Minecraft Java **26.4** (data pack format 129.0,
+resource pack format 104.0) with three bosses (Iceologer, Illusioner, Wildfire), their structures and items, all in the
 `yadventures-bosses` namespace (except the small interface for the yAdventures heart pack, see
 [mechanics.md](mechanics.md)).
 
